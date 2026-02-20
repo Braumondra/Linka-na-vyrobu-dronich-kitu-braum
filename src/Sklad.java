@@ -1,43 +1,67 @@
 public class Sklad {
-    private int Hlinik=10000;
-    private int Plast=10000;
-    private int Cipy=1000;
 
 
-    public synchronized boolean uberplast(int pocet) {
-        if (getPlast() >= pocet) {
-            Plast=Plast-pocet;
+    private int hlinik = 10000;
+    private int plast = 10000;
+    private int cipy = 1000;
+
+
+    private int ram = 0;
+    private int vrtule = 0;
+    private int deska = 0;
+
+
+    private int hotoveKity = 0;
+
+
+
+    public synchronized boolean vyrobRam() {
+        if (hlinik >= 60) {
+            hlinik -= 60;
+            ram++;
             return true;
         }
         return false;
     }
 
-    public synchronized boolean uberHlinit(int pocet) {
-        if (getHlinik() >= pocet) {
-            Hlinik=Hlinik-pocet;
+    public synchronized boolean vyrobVrtule() {
+        if (plast >= 30) {
+            plast -= 30;
+            vrtule++;
+            return true;
+        }
+        return false;
+    }
+
+    public synchronized boolean vyrobDesku() {
+        if (cipy >= 2 && hlinik >= 10) {
+            cipy -= 2;
+            hlinik -= 10;
+            deska++;
             return true;
         }
         return false;
     }
 
 
-    public synchronized boolean uberCipy(int pocet) {
-        if (getCipy() >= pocet) {
-            Cipy=Cipy-pocet;
+    public synchronized boolean sestavKit() {
+        if (ram >= 1 && vrtule >= 1 && deska >= 1) {
+            ram--;
+            vrtule--;
+            deska--;
+            hotoveKity++;
             return true;
         }
         return false;
     }
 
-    public int getCipy() {
-        return Cipy;
-    }
+    public synchronized int getHlinik() { return hlinik; }
+    public synchronized int getPlast() { return plast; }
+    public synchronized int getCipy() { return cipy; }
 
-    public int getPlast() {
-        return Plast;
-    }
+    public synchronized int getRam() { return ram; }
+    public synchronized int getVrtule() { return vrtule; }
+    public synchronized int getDeska() { return deska; }
 
-    public int getHlinik() {
-        return Hlinik;
-    }
+    public synchronized int getHotoveKity() { return hotoveKity; }
 }
